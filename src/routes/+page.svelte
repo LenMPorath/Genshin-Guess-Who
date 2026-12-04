@@ -135,7 +135,7 @@
 					<div data-cy="accordion-item-information" class="flex flex-row items-center">
 						<p class="text-primary-900-50-token font-bold">Currently Supported Game Versions</p>
 						<p class="text-primary-900-50-token font-light text-sm ml-2">
-							Last Updated: 14.08.2025
+							Last Updated: 04.12.2026
 						</p>
 					</div>
 				</svelte:fragment>
@@ -143,11 +143,11 @@
 					<div data-cy="accordion-item-information-content" class="space-y-3 pl-4">
 						<div class="flex flex-row space-x-1">
 							<p class="text-primary-900-50-token font-bold">Genshin Impact</p>
-							<p class="text-primary-900-50-token">- Version 6.0</p>
+							<p class="text-primary-900-50-token">- Version 7.2</p>
 						</div>
 						<div class="flex flex-row space-x-1">
 							<p class="text-primary-900-50-token font-bold">Honkai: Star Rail</p>
-							<p class="text-primary-900-50-token">- Version 3.6</p>
+							<p class="text-primary-900-50-token">- Version 4.7</p>
 						</div>
 					</div>
 				</svelte:fragment>
