@@ -1,9 +1,13 @@
 <script lang="ts">
-	export let charIconPath: string;
-	export let disabled: boolean = false;
-	export let onToggle: (charPath: string) => void;
+	interface Props {
+		charIconPath: string;
+		disabled?: boolean;
+		onToggle: (charPath: string) => void;
+	}
 
-	$: charName = formatCharacterName(charIconPath);
+	let { charIconPath, disabled = false, onToggle }: Props = $props();
+
+	let charName = $derived(formatCharacterName(charIconPath));
 
 	function formatCharacterName(path: string): string {
 		const fileName = path.split('/').pop();
@@ -11,7 +15,6 @@
 
 		let name = fileName.replace('.webp', '');
 
-		// Handle words in parentheses
 		name = name.replace(/\(([^)]+)\)/g, (_, p1: string) => {
 			return `(${p1
 				.split(' ')
@@ -19,11 +22,9 @@
 				.join(' ')})`;
 		});
 
-		// Split by underscore, capitalize each word, and join with space
 		return name
 			.split('_')
 			.map((word: string) => {
-				// Check if the word includes parentheses
 				if (word.includes('(')) {
 					return word.replace(/\(([^)]+)\)/, (_, p1: string) => {
 						return `(${p1
@@ -31,9 +32,8 @@
 							.map((word: string) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())
 							.join(' ')})`;
 					});
-				} else {
-					return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
 				}
+				return word.charAt(0).toUpperCase() + word.slice(1).toLowerCase();
 			})
 			.join(' ');
 	}
@@ -48,8 +48,8 @@
     border border-primary-100-800-token hover:shadow-lg transition-all duration-200
     cursor-pointer relative box-border"
 	class:opacity-50={disabled}
-	on:click={() => onToggle(charIconPath)}
-	on:contextmenu={disableRightClick}
+	onclick={() => onToggle(charIconPath)}
+	oncontextmenu={disableRightClick}
 	data-cy="char-tile"
 >
 	<div

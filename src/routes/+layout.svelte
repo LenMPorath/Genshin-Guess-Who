@@ -1,5 +1,5 @@
 <script lang="ts">
-	import '$src/app.postcss';
+	import '../app.postcss';
 	import {
 		AppShell,
 		AppBar,
@@ -8,8 +8,8 @@
 		getModalStore,
 		type ModalSettings
 	} from '@skeletonlabs/skeleton';
-	import PrivacyPolicyModal from '$lib/PrivacyPolicyModal.svelte';
-	import PatchNotesModal from '$lib/PatchNotesModal.svelte';
+	import PrivacyPolicyModal from '#lib/PrivacyPolicyModal.svelte';
+	import PatchNotesModal from '#lib/PatchNotesModal.svelte';
 	import { LightSwitch } from '@skeletonlabs/skeleton';
 
 	// necessary for modals
@@ -51,6 +51,12 @@
 		};
 		modalStore.trigger(modal);
 	}
+
+	interface Props {
+		children?: import('svelte').Snippet;
+	}
+
+	let { children }: Props = $props();
 </script>
 
 <Modal />
@@ -69,9 +75,9 @@
 						<button
 							class="text"
 							data-cy="text-headline-version"
-							on:click={() => openPatchNotesModal()}
+							onclick={() => openPatchNotesModal()}
 						>
-							v1.4.0
+							v2.0.0
 						</button>
 					</div>
 					<p data-cy="text-sub-headline" class="text-sm uppercase">Made by Len</p>
@@ -81,7 +87,7 @@
 				<button
 					class="sm:text-sm text-xs"
 					data-cy="button-privacy-policy"
-					on:click={() => openPrivacyPolicyModal()}
+					onclick={() => openPrivacyPolicyModal()}
 				>
 					Privacy Policy
 				</button>
@@ -91,5 +97,5 @@
 	</svelte:fragment>
 
 	<!-- Page Route Content -->
-	<slot />
+	{@render children?.()}
 </AppShell>

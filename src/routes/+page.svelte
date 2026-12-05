@@ -1,70 +1,72 @@
 <script lang="ts">
-	import CharacterTile from '$lib/CharacterTile.svelte';
+	import CharacterTile from '#lib/CharacterTile.svelte';
 	import { Accordion, AccordionItem, SlideToggle } from '@skeletonlabs/skeleton';
 
-	export let data: { characters: { path: string; stars: number; game: Game; disabled: boolean }[] };
-
-	enum Game {
-		HonkaiStarRail = 'hsr',
-		GenshinImpact = 'genshin'
+	interface Character {
+		path: string;
+		stars: number;
+		game: Game;
+		disabled: boolean;
 	}
 
-	// Gebundener Bool für die SlideToggles
-	let fourStarsActive = true;
-	let fiveStarsActive = true;
-	let hsrActive = false;
-	let hideMarkedCharacters = false;
+	interface Props {
+		data: { characters: Character[] };
+	}
 
-	let undoStack: { path: string; previousState: boolean }[] = []; // Stack für das Rückgängigmachen von Aktionen
-	$: visibleCharacters = computeVisibleCharacters();
+	let { data }: Props = $props();
 
-	// Sichtbare Charaktere berechnen
-	function computeVisibleCharacters() {
-		return data.characters.filter((char) => {
-			// Filter für 4- und 5-Sterne-Charaktere
+	const Game = {
+		HonkaiStarRail: 'hsr',
+		GenshinImpact: 'genshin'
+	} as const;
+
+	type Game = (typeof Game)[keyof typeof Game];
+
+	let characters = $state<Character[]>([]);
+
+	$effect.pre(() => {
+		characters = data.characters.map((c) => ({ ...c }));
+	});
+
+	let fourStarsActive = $state(true);
+	let fiveStarsActive = $state(true);
+	let hsrActive = $state(false);
+	let hideMarkedCharacters = $state(false);
+
+	let undoStack = $state<{ path: string; previousState: boolean }[]>([]);
+
+	let visibleCharacters = $derived(
+		characters.filter((char) => {
 			const starsFilter =
 				(fourStarsActive && char.stars === 4) || (fiveStarsActive && char.stars === 5);
-			// Filter nach HSR aktiv
 			const hsrFilter =
 				(hsrActive && char.game === Game.HonkaiStarRail) ||
 				(!hsrActive && char.game === Game.GenshinImpact);
-			// Filter für markierte Charaktere
 			const hideFilter = hideMarkedCharacters ? !char.disabled : true;
 			return starsFilter && hideFilter && hsrFilter;
-		});
-	}
+		})
+	);
 
-	// Funktion für den Reset-Button
 	function resetCharacters() {
-		data.characters.forEach((char) => {
-			char.disabled = false;
-		});
+		characters = characters.map((c) => ({ ...c, disabled: false }));
 		undoStack = [];
-		visibleCharacters = computeVisibleCharacters();
 	}
 
-	// Funktion für den Undo-Button
 	function undoLastAction() {
-		const lastAction = undoStack.pop();
-		if (lastAction) {
-			const char = data.characters.find((c) => c.path === lastAction.path);
-			if (char) {
-				char.disabled = lastAction.previousState;
-				visibleCharacters = computeVisibleCharacters();
-			}
-		}
+		if (undoStack.length === 0) return;
+		const lastAction = undoStack[undoStack.length - 1];
+		undoStack = undoStack.slice(0, -1);
+		characters = characters.map((c) =>
+			c.path === lastAction.path ? { ...c, disabled: lastAction.previousState } : c
+		);
 	}
 
-	// Funktion beim Klicken auf einen Charakter
 	function toggleCharacterState(charPath: string) {
-		const char = data.characters.find((c) => c.path === charPath);
-		if (char) {
-			// Charakter zum Undo-Stack hinzufügen
-			undoStack.push({ path: char.path, previousState: char.disabled });
-			// Charakter de-/aktivieren
-			char.disabled = !char.disabled;
-			visibleCharacters = computeVisibleCharacters();
-		}
+		const char = characters.find((c) => c.path === charPath);
+		if (!char) return;
+
+		undoStack = [...undoStack, { path: char.path, previousState: char.disabled }];
+		characters = characters.map((c) => (c.path === charPath ? { ...c, disabled: !c.disabled } : c));
 	}
 </script>
 
@@ -164,9 +166,6 @@
 			bind:checked={fourStarsActive}
 			active="bg-[#B180BA]"
 			background="bg-[#645D87]"
-			on:change={() => {
-				visibleCharacters = computeVisibleCharacters();
-			}}
 		>
 			Four Stars
 		</SlideToggle>
@@ -176,9 +175,6 @@
 			bind:checked={fiveStarsActive}
 			active="bg-[#C77E2C]"
 			background="bg-[#936234]"
-			on:change={() => {
-				visibleCharacters = computeVisibleCharacters();
-			}}
 		>
 			Five Stars
 		</SlideToggle>
@@ -191,9 +187,6 @@
 			bind:checked={hideMarkedCharacters}
 			active="bg-[#4CAF50]"
 			background="bg-[#388E3C]"
-			on:change={() => {
-				visibleCharacters = computeVisibleCharacters();
-			}}
 		>
 			Hide marked Characters
 		</SlideToggle>
@@ -206,8 +199,7 @@
 			bind:checked={hsrActive}
 			active="bg-[#4d4dff]"
 			background="bg-[#3535b1]"
-			on:change={() => {
-				visibleCharacters = computeVisibleCharacters();
+			onchange={() => {
 				resetCharacters();
 			}}
 		>
@@ -219,14 +211,14 @@
 		<button
 			class="btn variant-soft-secondary rounded-full w-1/2 sm:w-auto sm:mt-0"
 			data-cy="button-reset"
-			on:click={resetCharacters}
+			onclick={resetCharacters}
 		>
 			Reset Characters
 		</button>
 		<button
 			class="btn variant-soft-error rounded-full w-1/2 sm:w-auto sm:mt-0"
 			data-cy="button-undo"
-			on:click={undoLastAction}
+			onclick={undoLastAction}
 		>
 			Undo
 		</button>
@@ -235,10 +227,10 @@
 
 <div class="flex flex-wrap gap-3 p-2 justify-center">
 	{#if visibleCharacters.length > 0}
-		{#each visibleCharacters as char}
+		{#each visibleCharacters as char (char.path)}
 			<CharacterTile
 				charIconPath={char.path}
-				bind:disabled={char.disabled}
+				disabled={char.disabled}
 				onToggle={toggleCharacterState}
 			/>
 		{/each}

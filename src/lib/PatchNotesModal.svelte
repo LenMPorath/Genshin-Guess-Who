@@ -1,9 +1,12 @@
 <script lang="ts">
-	import type { SvelteComponent } from 'svelte';
 	import { getModalStore } from '@skeletonlabs/skeleton';
 
-	// exposes parent props to this component
-	export let parent: SvelteComponent;
+	interface Props {
+		// Skeleton v2 modal parent API
+		parent: { onClose: () => void };
+	}
+
+	let { parent }: Props = $props();
 
 	const modalStore = getModalStore();
 
@@ -61,7 +64,7 @@
 			<button
 				class="btn btn-sm lg:btn variant-filled"
 				data-cy="button-modal-privacy-close"
-				on:click={parent.onClose}>× Close</button
+				onclick={parent.onClose}>× Close</button
 			>
 		</div>
 	</div>
