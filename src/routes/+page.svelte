@@ -1,5 +1,5 @@
 <script lang="ts">
-	import CharacterTile from '#lib/CharacterTile.svelte';
+	import CharacterTile from '../lib/CharacterTile.svelte';
 	import { Accordion, AccordionItem, SlideToggle } from '@skeletonlabs/skeleton';
 
 	interface Character {

@@ -8,8 +8,8 @@
 		getModalStore,
 		type ModalSettings
 	} from '@skeletonlabs/skeleton';
-	import PrivacyPolicyModal from '#lib/PrivacyPolicyModal.svelte';
-	import PatchNotesModal from '#lib/PatchNotesModal.svelte';
+	import PrivacyPolicyModal from '../lib/PrivacyPolicyModal.svelte';
+	import PatchNotesModal from '../lib/PatchNotesModal.svelte';
 	import { LightSwitch } from '@skeletonlabs/skeleton';
 
 	// necessary for modals
