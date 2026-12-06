@@ -44,8 +44,8 @@
 </script>
 
 <button
-	class="sm:w-[15%] md:w-[10%] lg:w-[6%] w-[17%] sm:h-auto bg-primary-200-700-token shadow-md rounded-lg flex flex-col items-center sm:p-3 p-1 space-y-2
-    border border-primary-100-800-token hover:shadow-lg transition-all duration-200
+	class="sm:w-[15%] md:w-[10%] lg:w-[6%] w-[17%] sm:h-auto bg-primary-200-800 shadow-md rounded-lg flex flex-col items-center sm:p-3 p-1 space-y-2
+    border border-primary-100-900 hover:shadow-lg transition-all duration-200
     cursor-pointer relative box-border"
 	class:opacity-50={disabled}
 	onclick={() => onToggle(charIconPath)}
@@ -53,7 +53,7 @@
 	data-cy="char-tile"
 >
 	<div
-		class="w-[100%] bg-primary-50-900-token rounded-full overflow-hidden border border-primary-100-800-token"
+		class="w-full bg-primary-50-950 rounded-full overflow-hidden border border-primary-100-900"
 	>
 		<img
 			src={charIconPath}
@@ -64,7 +64,7 @@
 	</div>
 
 	<p
-		class="text-center sm:text-sm text-[clamp(0.3rem,3vw,0.52rem)] break-words sm:font-sans font-semibold leading-tight text-on-primary-token"
+		class="text-center sm:text-sm text-[clamp(0.3rem,3vw,0.52rem)] wrap-break-word sm:font-sans font-semibold leading-tight text-secondary-50-950"
 		data-cy="char-tile-name"
 	>
 		{charName}

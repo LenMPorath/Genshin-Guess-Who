@@ -14,7 +14,8 @@
 		"format": "prettier --write ."
 	},
 	"devDependencies": {
-		"@skeletonlabs/skeleton": "2.10.4",
+		"@skeletonlabs/skeleton": "^5.0.7",
+		"@skeletonlabs/skeleton-svelte": "^5.0.7",
 		"@sveltejs/adapter-auto": "^8.0.0",
 		"@sveltejs/adapter-node": "^6.0.0",
 		"@sveltejs/kit": "^3.0.0",
@@ -40,10 +41,6 @@
 		"vite": "^8.0.12"
 	},
 	"type": "module",
-	"dependencies": {
-		"@floating-ui/dom": "1.6.13",
-		"highlight.js": "11.11.1"
-	},
 	"imports": {
 		"#lib": "./src/lib/index.js",
 		"#lib/*": "./src/lib/*"

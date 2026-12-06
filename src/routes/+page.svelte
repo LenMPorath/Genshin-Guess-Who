@@ -1,6 +1,5 @@
-<script lang="ts">
-	import CharacterTile from '../lib/CharacterTile.svelte';
-	import { Accordion, AccordionItem, SlideToggle } from '@skeletonlabs/skeleton';
+<script lang="ts">import CharacterTile from '../lib/CharacterTile.svelte'; // oder dein aktueller #lib-Pfad
+import { Accordion, Switch } from '@skeletonlabs/skeleton-svelte';
 
 	interface Character {
 		path: string;
@@ -69,47 +68,49 @@
 		characters = characters.map((c) => (c.path === charPath ? { ...c, disabled: !c.disabled } : c));
 	}
 </script>
-
 <div class="flex flex-col items-center gap-4 p-2 sm:flex-row sm:justify-center">
 	<div class="flex gap-4 justify-center w-full md:w-2/5">
-		<Accordion class="card">
-			<AccordionItem>
-				<svelte:fragment slot="summary">
-					<div data-cy="accordion-item-information" class="flex flex-row items-center">
-						<p class="text-primary-900-50-token font-bold" data-cy="accordion-item-how-to-play">
-							How to Play
-						</p>
-					</div>
-				</svelte:fragment>
-				<svelte:fragment slot="content">
-					<div data-cy="accordion-item-how-to-play-content" class="space-y-3">
-						<p class="text-primary-900-50-token">
-							Each player selects a character from the available pool, keeping their choice a
-							secret.
-						</p>
-						<p class="text-primary-900-50-token">
-							Players then take turns asking yes-or-no questions (e.g., "Does your character have a
-							hat?") to narrow down the possibilities.
-						</p>
-						<p class="text-primary-900-50-token">
-							Based on the answers, eliminate characters that don't fit the description. The first
-							player to correctly guess their opponent's character wins!
-						</p>
-					</div>
-				</svelte:fragment>
-			</AccordionItem>
-			<hr class="hr" />
-			<AccordionItem>
-				<svelte:fragment slot="summary">
-					<div data-cy="accordion-item-information" class="flex flex-row items-center">
-						<p class="text-primary-900-50-token font-bold" data-cy="accordion-item-information">
-							Information Regarding this Website
-						</p>
-					</div>
-				</svelte:fragment>
-				<svelte:fragment slot="content">
-					<div data-cy="accordion-item-information-content" class="space-y-3">
-						<p class="text-primary-900-50-token">
+	<Accordion class="card w-full p-4" multiple collapsible>
+		<Accordion.Item value="how-to-play">
+			<h3>
+				<Accordion.ItemTrigger
+					class="flex w-full items-center justify-between font-bold"
+					data-cy="accordion-item-how-to-play"
+				>
+					How to Play
+				</Accordion.ItemTrigger>
+			</h3>
+			<Accordion.ItemContent>
+				<div class="space-y-3 pt-2" data-cy="accordion-item-how-to-play-content">
+					<p>
+						Each player selects a character from the available pool, keeping their choice a secret.
+					</p>
+					<p>
+						Players then take turns asking yes-or-no questions (e.g., "Does your character have a
+						hat?") to narrow down the possibilities.
+					</p>
+					<p>
+						Based on the answers, eliminate characters that don't fit the description. The first
+						player to correctly guess their opponent's character wins!
+					</p>
+				</div>
+			</Accordion.ItemContent>
+		</Accordion.Item>
+
+		<hr class="hr my-2" />
+
+		<Accordion.Item value="information">
+			<h3>
+				<Accordion.ItemTrigger
+					class="flex w-full items-center justify-between font-bold"
+					data-cy="accordion-item-information"
+				>
+					Information Regarding this Website
+				</Accordion.ItemTrigger>
+			</h3>
+			<Accordion.ItemContent>
+				<div class="space-y-3 pt-2" data-cy="accordion-item-information-content">
+					<p class="text-primary-900-50-token">
 							"Genshin Guess Who" aka. "genshin-guess-who.com" is an independent, fan-created
 							website and is not affiliated with or endorsed by HoYoverse.
 						</p>
@@ -128,100 +129,105 @@
 							If you have any concerns regarding copyright or intellectual property, please contact
 							me directly via Discord (shuryo).
 						</p>
+				</div>
+			</Accordion.ItemContent>
+		</Accordion.Item>
+
+		<hr class="hr my-2" />
+
+		<Accordion.Item value="versions">
+			<h3>
+				<Accordion.ItemTrigger class="flex w-full items-center justify-between font-bold">
+					Currently Supported Game Versions
+				</Accordion.ItemTrigger>
+			</h3>
+			<Accordion.ItemContent>
+				<div class="space-y-3 pt-2 pl-4" data-cy="accordion-item-information-content">
+					<div class="flex flex-row space-x-1">
+						<p class="font-bold">Genshin Impact</p>
+						<p>- Version 7.2</p>
 					</div>
-				</svelte:fragment>
-			</AccordionItem>
-			<hr class="hr" />
-			<AccordionItem>
-				<svelte:fragment slot="summary">
-					<div data-cy="accordion-item-information" class="flex flex-row items-center">
-						<p class="text-primary-900-50-token font-bold">Currently Supported Game Versions</p>
-						<p class="text-primary-900-50-token font-light text-sm ml-2">
-							Last Updated: 04.12.2026
-						</p>
+					<div class="flex flex-row space-x-1">
+						<p class="font-bold">Honkai: Star Rail</p>
+						<p>- Version 4.7</p>
 					</div>
-				</svelte:fragment>
-				<svelte:fragment slot="content">
-					<div data-cy="accordion-item-information-content" class="space-y-3 pl-4">
-						<div class="flex flex-row space-x-1">
-							<p class="text-primary-900-50-token font-bold">Genshin Impact</p>
-							<p class="text-primary-900-50-token">- Version 7.2</p>
-						</div>
-						<div class="flex flex-row space-x-1">
-							<p class="text-primary-900-50-token font-bold">Honkai: Star Rail</p>
-							<p class="text-primary-900-50-token">- Version 4.7</p>
-						</div>
-					</div>
-				</svelte:fragment>
-			</AccordionItem>
-		</Accordion>
-	</div>
+				</div>
+			</Accordion.ItemContent>
+		</Accordion.Item>
+	</Accordion>
+</div>
 </div>
 
 <div class="flex flex-col items-center gap-4 p-2 sm:flex-row sm:justify-center">
 	<div class="flex gap-4 justify-center">
-		<SlideToggle
-			name="four-stars"
-			data-cy="toggle-four-stars"
-			bind:checked={fourStarsActive}
-			active="bg-[#B180BA]"
-			background="bg-[#645D87]"
-		>
-			Four Stars
-		</SlideToggle>
-		<SlideToggle
-			name="five-stars"
-			data-cy="toggle-five-stars"
-			bind:checked={fiveStarsActive}
-			active="bg-[#C77E2C]"
-			background="bg-[#936234]"
-		>
-			Five Stars
-		</SlideToggle>
+		<Switch
+	name="four-stars"
+	checked={fourStarsActive}
+	onCheckedChange={(d) => (fourStarsActive = d.checked)}
+>
+	<Switch.Control
+		class="data-[state=checked]:bg-[#B180BA]"
+		style="background-color: #645D87"
+	>
+		<Switch.Thumb />
+	</Switch.Control>
+	<Switch.Label>Four Stars</Switch.Label>
+	<Switch.HiddenInput />
+</Switch><Switch
+	name="five-stars"
+	checked={fiveStarsActive}
+	onCheckedChange={(d) => (fiveStarsActive = d.checked)}
+>
+	<Switch.Control
+		class="data-[state=checked]:bg-[#B180BA]"
+		style="background-color: #645D87"
+	>
+		<Switch.Thumb />
+	</Switch.Control>
+	<Switch.Label>Five Stars</Switch.Label>
+	<Switch.HiddenInput />
+</Switch>
 	</div>
 
 	<div class="flex gap-4 justify-center">
-		<SlideToggle
-			name="hide-marked"
-			data-cy="toggle-hide-chars"
-			bind:checked={hideMarkedCharacters}
-			active="bg-[#4CAF50]"
-			background="bg-[#388E3C]"
-		>
-			Hide marked Characters
-		</SlideToggle>
+		<Switch
+	name="hide-marked"
+	checked={hideMarkedCharacters}
+>
+	<Switch.Control
+		class="data-[state=checked]:bg-[#B180BA]"
+		style="background-color: #645D87"
+	>
+		<Switch.Thumb />
+	</Switch.Control>
+	<Switch.Label>Hide marked Characters</Switch.Label>
+	<Switch.HiddenInput />
+</Switch>
+	</div>
+
+	<div class="flex gap-4 justify-center"><Switch
+	name="toggle-hsr-chars"
+	checked={hsrActive}
+	onCheckedChange={resetCharacters}
+>
+	<Switch.Control
+		class="data-[state=checked]:bg-[#B180BA]"
+		style="background-color: #645D87"
+	>
+		<Switch.Thumb />
+	</Switch.Control>
+	<Switch.Label>Use Honkai Star Rail Characters</Switch.Label>
+	<Switch.HiddenInput />
+</Switch>
 	</div>
 
 	<div class="flex gap-4 justify-center">
-		<SlideToggle
-			name="hsr-active"
-			data-cy="toggle-hsr-chars"
-			bind:checked={hsrActive}
-			active="bg-[#4d4dff]"
-			background="bg-[#3535b1]"
-			onchange={() => {
-				resetCharacters();
-			}}
-		>
-			Use Honkai Star Rail Characters
-		</SlideToggle>
-	</div>
-
-	<div class="flex gap-4 justify-center">
-		<button
-			class="btn variant-soft-secondary rounded-full w-1/2 sm:w-auto sm:mt-0"
-			data-cy="button-reset"
-			onclick={resetCharacters}
-		>
-			Reset Characters
-		</button>
-		<button
-			class="btn variant-soft-error rounded-full w-1/2 sm:w-auto sm:mt-0"
-			data-cy="button-undo"
-			onclick={undoLastAction}
-		>
-			Undo
-		</button>
+		<button class="btn preset-tonal-secondary rounded-full" data-cy="button-reset" onclick={resetCharacters}>
+	Reset Characters
+</button>
+<button class="btn preset-tonal-error rounded-full" data-cy="button-undo" onclick={undoLastAction}>
+	Undo
+</button>
 	</div>
 </div>
 
@@ -235,6 +241,6 @@
 			/>
 		{/each}
 	{:else}
-		<p class="col-span-full text-center text-primary-700-200-token">No characters available.</p>
+		<p class="col-span-full text-center text-primary-800-200">No characters available.</p>
 	{/if}
 </div>
