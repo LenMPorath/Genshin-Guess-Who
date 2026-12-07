@@ -1,36 +1,39 @@
 <script lang="ts">
+	import PatchNotesDialog from '#lib/PatchNotesDialog.svelte';
+	import PrivacyPolicyDialog from '#lib/PrivacyPolicyDialog.svelte';
 	import '../app.css';
 	import { AppBar, Dialog, Portal, Switch } from '@skeletonlabs/skeleton-svelte';
+	import { onMount } from 'svelte';
 
 	interface Props {
 		children?: import('svelte').Snippet;
 	}
 
+	const animBackdrop =
+		'transition transition-discrete opacity-0 starting:data-[state=open]:opacity-0 data-[state=open]:opacity-100';
+	const animContent =
+		'transition transition-discrete opacity-0 translate-y-4 starting:data-[state=open]:opacity-0 starting:data-[state=open]:translate-y-4 data-[state=open]:opacity-100 data-[state=open]:translate-y-0';
+
 	let { children }: Props = $props();
 
-	// Dark mode (Skeleton-Cookbook-Pattern)
 	let darkMode = $state(false);
 
-	$effect(() => {
-		const mode = localStorage.getItem('mode') || 'light';
-		darkMode = mode === 'dark';
+	function applyMode(mode: 'light' | 'dark') {
 		document.documentElement.setAttribute('data-mode', mode);
+		document.documentElement.classList.toggle('dark', mode === 'dark');
+		localStorage.setItem('mode', mode);
+		darkMode = mode === 'dark';
+	}
+
+	onMount(() => {
+		const mode = (localStorage.getItem('mode') as 'light' | 'dark') || 'light';
+		applyMode(mode);
 	});
 
 	function onModeChange(details: { checked: boolean }) {
-		const mode = details.checked ? 'dark' : 'light';
-		document.documentElement.setAttribute('data-mode', mode);
-		localStorage.setItem('mode', mode);
-		darkMode = details.checked;
+		applyMode(details.checked ? 'dark' : 'light');
 	}
 </script>
-
-<svelte:head>
-	<script>
-		const mode = localStorage.getItem('mode') || 'light';
-		document.documentElement.setAttribute('data-mode', mode);
-	</script>
-</svelte:head>
 
 <div class="flex min-h-screen flex-col">
 	<AppBar>
@@ -43,124 +46,17 @@
 						</strong>
 
 						<!-- Patch Notes Dialog -->
-						<Dialog>
-							<Dialog.Trigger
-								class="text cursor-pointer"
-								data-cy="text-headline-version"
-							>
-								v2.0.0
-							</Dialog.Trigger>
-							<Portal>
-								<Dialog.Backdrop class="fixed inset-0 z-50 bg-surface-50-950/50" />
-								<Dialog.Positioner
-									class="fixed inset-0 z-50 flex items-center justify-center p-4"
-								>
-									<Dialog.Content
-										class="card max-h-[90vh] w-full max-w-xl space-y-4 overflow-y-auto bg-surface-100-900 p-6 shadow-xl"
-										data-cy="modal-privacy"
-									>
-										<header class="flex items-center justify-between">
-											<Dialog.Title class="text-xl font-bold">Patch Notes</Dialog.Title>
-											<Dialog.CloseTrigger class="btn preset-tonal" data-cy="button-modal-privacy-close">
-												× Close
-											</Dialog.CloseTrigger>
-										</header>
-										<div class="space-y-2 text-sm">
-											<p class="opacity-70">Last updated: Dec 07th, 2026</p>
-											<h3 class="font-semibold">2.0.0</h3>
-											<p>Upgraded Svelte and SkeletonUI Version</p>
-											<p>Added Genshin characters up to Version 7.2</p>
-											<p>Added HSR characters up to Version 4.7</p>
-											<p>Replaced Genshin Images with more dynamic looking Images</p>
-											<h3 class="font-semibold">1.4.0</h3>
-											<p>Added Genshin Impact 5.8 and 6.0 characters</p>
-											<p>Added HSR 3.2, 3.3, 3.4, 3.5, 3.6 characters</p>
-											<p>Updated all HSR Icons</p>
-											<p>Improved Light/Dark-Mode</p>
-											<p>Added Patch Notes</p>
-											<h3 class="font-semibold">1.3.0</h3>
-											<p>Added Genshin Impact 5.6 and 5.7 characters</p>
-											<p>
-												Added a new drawer in the accordion for additional information regarding
-												the currently supported game versions
-											</p>
-											<h3 class="font-semibold">1.2.0b</h3>
-											<p>Added missing March 7th (Hunt), Changed some styling</p>
-											<h3 class="font-semibold">1.2.0a</h3>
-											<p>
-												Removed a bug, where upon switching between Genshin and HSR mode, already
-												selected Tiles won't be reset
-											</p>
-											<h3 class="font-semibold">1.2.0</h3>
-											<p>Added HSR Characters up to 3.1</p>
-											<h3 class="font-semibold">1.1.0a</h3>
-											<p>Aesthetic Changes</p>
-											<h3 class="font-semibold">1.1.0</h3>
-											<p>
-												Added an Accordion Drawer on top of the page for game rules and more
-												information
-											</p>
-											<h3 class="font-semibold">1.0.0</h3>
-											<p>Base Release</p>
-										</div>
-									</Dialog.Content>
-								</Dialog.Positioner>
-							</Portal>
-						</Dialog>
+						<PatchNotesDialog />
 					</div>
 					<p data-cy="text-sub-headline" class="text-sm uppercase">Made by Len</p>
 				</div>
 			</AppBar.Lead>
 
 			<AppBar.Trail class="flex items-center gap-3">
-				<!-- Privacy Dialog -->
-				<Dialog>
-					<Dialog.Trigger class="cursor-pointer text-xs sm:text-sm" data-cy="button-privacy-policy">
-						Privacy Policy
-					</Dialog.Trigger>
-					<Portal>
-						<Dialog.Backdrop class="fixed inset-0 z-50 bg-surface-50-950/50" />
-						<Dialog.Positioner class="fixed inset-0 z-50 flex items-center justify-center p-4">
-							<Dialog.Content
-								class="card max-h-[90vh] w-full max-w-xl space-y-4 overflow-y-auto bg-surface-100-900 p-6 shadow-xl"
-								data-cy="modal-privacy"
-							>
-								<header class="flex items-center justify-between">
-									<Dialog.Title class="text-xl font-bold">Privacy Policy</Dialog.Title>
-									<Dialog.CloseTrigger class="btn preset-tonal" data-cy="button-modal-privacy-close">
-										× Close
-									</Dialog.CloseTrigger>
-								</header>
-								<div class="space-y-3 text-sm">
-									<p class="opacity-70">Last updated: Jan 22nd, 2025</p>
-									<h3 class="font-semibold">No Data Collection</h3>
-									<p>
-										This application does not collect personal data. No cookies or analytics tools
-										are used to track user behavior.
-									</p>
-									<h3 class="font-semibold">External Links</h3>
-									<p>
-										Links to external websites may be included. Please refer to their privacy
-										policies as we are not responsible for their practices.
-									</p>
-									<h3 class="font-semibold">Server Logging</h3>
-									<p>
-										Server logs may record IP addresses and timestamps for security purposes but are
-										not used to identify individuals.
-									</p>
-									<h3 class="font-semibold">Changes to This Policy</h3>
-									<p>
-										This privacy policy may be updated. The latest version will always be published
-										on this page.
-									</p>
-								</div>
-							</Dialog.Content>
-						</Dialog.Positioner>
-					</Portal>
-				</Dialog>
+				<PrivacyPolicyDialog />
 
 				<Switch checked={darkMode} onCheckedChange={onModeChange}>
-					<Switch.Control>
+					<Switch.Control class="bg-surface-300-700 data-[state=checked]:bg-primary-500">
 						<Switch.Thumb />
 					</Switch.Control>
 					<Switch.HiddenInput />

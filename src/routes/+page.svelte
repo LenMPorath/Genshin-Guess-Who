@@ -1,5 +1,7 @@
-<script lang="ts">import CharacterTile from '../lib/CharacterTile.svelte'; // oder dein aktueller #lib-Pfad
-import { Accordion, Switch } from '@skeletonlabs/skeleton-svelte';
+<script lang="ts">
+	import CharacterTile from '#lib/CharacterTile.svelte';
+	import { Accordion, Switch } from '@skeletonlabs/skeleton-svelte';
+	import { slide } from 'svelte/transition';
 
 	interface Character {
 		path: string;
@@ -68,166 +70,185 @@ import { Accordion, Switch } from '@skeletonlabs/skeleton-svelte';
 		characters = characters.map((c) => (c.path === charPath ? { ...c, disabled: !c.disabled } : c));
 	}
 </script>
+
 <div class="flex flex-col items-center gap-4 p-2 sm:flex-row sm:justify-center">
 	<div class="flex gap-4 justify-center w-full md:w-2/5">
-	<Accordion class="card w-full p-4" multiple collapsible>
-		<Accordion.Item value="how-to-play">
-			<h3>
-				<Accordion.ItemTrigger
-					class="flex w-full items-center justify-between font-bold"
-					data-cy="accordion-item-how-to-play"
-				>
-					How to Play
-				</Accordion.ItemTrigger>
-			</h3>
-			<Accordion.ItemContent>
-				<div class="space-y-3 pt-2" data-cy="accordion-item-how-to-play-content">
-					<p>
-						Each player selects a character from the available pool, keeping their choice a secret.
-					</p>
-					<p>
-						Players then take turns asking yes-or-no questions (e.g., "Does your character have a
-						hat?") to narrow down the possibilities.
-					</p>
-					<p>
-						Based on the answers, eliminate characters that don't fit the description. The first
-						player to correctly guess their opponent's character wins!
-					</p>
-				</div>
-			</Accordion.ItemContent>
-		</Accordion.Item>
+		<Accordion class="card w-full p-4" multiple collapsible>
+			<Accordion.Item value="how-to-play">
+				<h3>
+					<Accordion.ItemTrigger
+						class="flex w-full items-center justify-between font-bold"
+						data-cy="accordion-item-how-to-play"
+					>
+						How to Play
+					</Accordion.ItemTrigger>
+				</h3>
+				<Accordion.ItemContent>
+					{#snippet element(attributes)}
+						{#if !attributes.hidden}
+							<div {...attributes} transition:slide={{ duration: 150 }}>
+								<div class="space-y-3 pt-2" data-cy="accordion-item-how-to-play-content">
+									<p>
+										Each player selects a character from the available pool, keeping their choice a
+										secret.
+									</p>
+									<p>
+										Players then take turns asking yes-or-no questions (e.g., "Does your character
+										have a hat?") to narrow down the possibilities.
+									</p>
+									<p>
+										Based on the answers, eliminate characters that don't fit the description. The
+										first player to correctly guess their opponent's character wins!
+									</p>
+								</div>
+							</div>
+						{/if}
+					{/snippet}
+				</Accordion.ItemContent>
+			</Accordion.Item>
 
-		<hr class="hr my-2" />
+			<hr class="hr my-2" />
 
-		<Accordion.Item value="information">
-			<h3>
-				<Accordion.ItemTrigger
-					class="flex w-full items-center justify-between font-bold"
-					data-cy="accordion-item-information"
-				>
-					Information Regarding this Website
-				</Accordion.ItemTrigger>
-			</h3>
-			<Accordion.ItemContent>
-				<div class="space-y-3 pt-2" data-cy="accordion-item-information-content">
-					<p class="text-primary-900-50-token">
-							"Genshin Guess Who" aka. "genshin-guess-who.com" is an independent, fan-created
-							website and is not affiliated with or endorsed by HoYoverse.
-						</p>
-						<p class="text-primary-900-50-token">
-							Genshin Impact and Honkai: Star Rail, along with all associated game content,
-							character designs, images, and materials, are trademarks and copyrights owned by
-							HoYoverse.
-						</p>
-						<p class="text-primary-900-50-token">
-							All visuals, trademarks, and intellectual properties displayed on this website belong
-							to their respective owners and are used here solely for non-commercial, entertainment,
-							and informational purposes. The images on this website originated from prydwen.com and
-							homdgcat.wiki.
-						</p>
-						<p class="text-primary-900-50-token">
-							If you have any concerns regarding copyright or intellectual property, please contact
-							me directly via Discord (shuryo).
-						</p>
-				</div>
-			</Accordion.ItemContent>
-		</Accordion.Item>
+			<Accordion.Item value="information">
+				<h3>
+					<Accordion.ItemTrigger
+						class="flex w-full items-center justify-between font-bold"
+						data-cy="accordion-item-information"
+					>
+						Information Regarding this Website
+					</Accordion.ItemTrigger>
+				</h3>
+				<Accordion.ItemContent
+					>{#snippet element(attributes)}
+						{#if !attributes.hidden}
+							<div {...attributes} transition:slide={{ duration: 150 }}>
+								<div class="space-y-3 pt-2" data-cy="accordion-item-information-content">
+									<p class="text-primary-900-50-token">
+										"Genshin Guess Who" aka. "genshin-guess-who.com" is an independent, fan-created
+										website and is not affiliated with or endorsed by HoYoverse.
+									</p>
+									<p class="text-primary-900-50-token">
+										Genshin Impact and Honkai: Star Rail, along with all associated game content,
+										character designs, images, and materials, are trademarks and copyrights owned by
+										HoYoverse.
+									</p>
+									<p class="text-primary-900-50-token">
+										All visuals, trademarks, and intellectual properties displayed on this website
+										belong to their respective owners and are used here solely for non-commercial,
+										entertainment, and informational purposes. The images on this website originated
+										from prydwen.com and homdgcat.wiki.
+									</p>
+									<p class="text-primary-900-50-token">
+										If you have any concerns regarding copyright or intellectual property, please
+										contact me directly via Discord (shuryo).
+									</p>
+								</div>
+							</div>
+						{/if}
+					{/snippet}
+				</Accordion.ItemContent>
+			</Accordion.Item>
 
-		<hr class="hr my-2" />
+			<hr class="hr my-2" />
 
-		<Accordion.Item value="versions">
-			<h3>
-				<Accordion.ItemTrigger class="flex w-full items-center justify-between font-bold">
-					Currently Supported Game Versions
-				</Accordion.ItemTrigger>
-			</h3>
-			<Accordion.ItemContent>
-				<div class="space-y-3 pt-2 pl-4" data-cy="accordion-item-information-content">
-					<div class="flex flex-row space-x-1">
-						<p class="font-bold">Genshin Impact</p>
-						<p>- Version 7.2</p>
-					</div>
-					<div class="flex flex-row space-x-1">
-						<p class="font-bold">Honkai: Star Rail</p>
-						<p>- Version 4.7</p>
-					</div>
-				</div>
-			</Accordion.ItemContent>
-		</Accordion.Item>
-	</Accordion>
-</div>
+			<Accordion.Item value="versions">
+				<h3>
+					<Accordion.ItemTrigger class="flex w-full items-center justify-between font-bold">
+						Currently Supported Game Versions
+					</Accordion.ItemTrigger>
+				</h3>
+				<Accordion.ItemContent
+					>{#snippet element(attributes)}
+						{#if !attributes.hidden}
+							<div {...attributes} transition:slide={{ duration: 150 }}>
+								<div class="space-y-3 pt-2 pl-4" data-cy="accordion-item-information-content">
+									<div class="flex flex-row space-x-1">
+										<p class="font-bold">Genshin Impact</p>
+										<p>- Version 7.2</p>
+									</div>
+									<div class="flex flex-row space-x-1">
+										<p class="font-bold">Honkai: Star Rail</p>
+										<p>- Version 4.7</p>
+									</div>
+								</div>
+							</div>
+						{/if}
+					{/snippet}
+				</Accordion.ItemContent>
+			</Accordion.Item>
+		</Accordion>
+	</div>
 </div>
 
 <div class="flex flex-col items-center gap-4 p-2 sm:flex-row sm:justify-center">
 	<div class="flex gap-4 justify-center">
 		<Switch
-	name="four-stars"
-	checked={fourStarsActive}
-	onCheckedChange={(d) => (fourStarsActive = d.checked)}
->
-	<Switch.Control
-		class="data-[state=checked]:bg-[#B180BA]"
-		style="background-color: #645D87"
-	>
-		<Switch.Thumb />
-	</Switch.Control>
-	<Switch.Label>Four Stars</Switch.Label>
-	<Switch.HiddenInput />
-</Switch><Switch
-	name="five-stars"
-	checked={fiveStarsActive}
-	onCheckedChange={(d) => (fiveStarsActive = d.checked)}
->
-	<Switch.Control
-		class="data-[state=checked]:bg-[#B180BA]"
-		style="background-color: #645D87"
-	>
-		<Switch.Thumb />
-	</Switch.Control>
-	<Switch.Label>Five Stars</Switch.Label>
-	<Switch.HiddenInput />
-</Switch>
+			name="four-stars"
+			checked={fourStarsActive}
+			onCheckedChange={(d) => (fourStarsActive = d.checked)}
+		>
+			<Switch.Control class="data-[state=checked]:bg-[#B180BA] bg-[#645D87]">
+				<Switch.Thumb />
+			</Switch.Control>
+			<Switch.Label>Four Stars</Switch.Label>
+			<Switch.HiddenInput />
+		</Switch><Switch
+			name="five-stars"
+			checked={fiveStarsActive}
+			onCheckedChange={(d) => (fiveStarsActive = d.checked)}
+		>
+			<Switch.Control class="data-[state=checked]:bg-[#C77E2C] bg-[#936234]">
+				<Switch.Thumb />
+			</Switch.Control>
+			<Switch.Label>Five Stars</Switch.Label>
+			<Switch.HiddenInput />
+		</Switch>
 	</div>
 
 	<div class="flex gap-4 justify-center">
 		<Switch
-	name="hide-marked"
-	checked={hideMarkedCharacters}
->
-	<Switch.Control
-		class="data-[state=checked]:bg-[#B180BA]"
-		style="background-color: #645D87"
-	>
-		<Switch.Thumb />
-	</Switch.Control>
-	<Switch.Label>Hide marked Characters</Switch.Label>
-	<Switch.HiddenInput />
-</Switch>
-	</div>
+			checked={hideMarkedCharacters}
+			onCheckedChange={(d) => {
+				hideMarkedCharacters = d.checked;
+			}}
+		>
+			<Switch.Control class="data-[state=checked]:bg-[#4CAF50] bg-[#388E3C]">
+				<Switch.Thumb />
+			</Switch.Control>
+			<Switch.Label class="ms-2 text-sm">Hide marked Characters</Switch.Label>
+			<Switch.HiddenInput />
+		</Switch>
 
-	<div class="flex gap-4 justify-center"><Switch
-	name="toggle-hsr-chars"
-	checked={hsrActive}
-	onCheckedChange={resetCharacters}
->
-	<Switch.Control
-		class="data-[state=checked]:bg-[#B180BA]"
-		style="background-color: #645D87"
-	>
-		<Switch.Thumb />
-	</Switch.Control>
-	<Switch.Label>Use Honkai Star Rail Characters</Switch.Label>
-	<Switch.HiddenInput />
-</Switch>
+		<Switch
+			checked={hsrActive}
+			onCheckedChange={(d) => {
+				hsrActive = d.checked;
+				resetCharacters();
+			}}
+		>
+			<Switch.Control class="data-[state=checked]:bg-[#4d4dff] bg-[#3535b1]">
+				<Switch.Thumb />
+			</Switch.Control>
+			<Switch.Label class="ms-2 text-sm">Use Honkai Star Rail Characters</Switch.Label>
+			<Switch.HiddenInput />
+		</Switch>
 	</div>
 
 	<div class="flex gap-4 justify-center">
-		<button class="btn preset-tonal-secondary rounded-full" data-cy="button-reset" onclick={resetCharacters}>
-	Reset Characters
-</button>
-<button class="btn preset-tonal-error rounded-full" data-cy="button-undo" onclick={undoLastAction}>
-	Undo
-</button>
+		<button
+			class="btn preset-tonal-secondary rounded-full"
+			data-cy="button-reset"
+			onclick={resetCharacters}
+		>
+			Reset Characters
+		</button>
+		<button
+			class="btn preset-tonal-error rounded-full"
+			data-cy="button-undo"
+			onclick={undoLastAction}
+		>
+			Undo
+		</button>
 	</div>
 </div>
 

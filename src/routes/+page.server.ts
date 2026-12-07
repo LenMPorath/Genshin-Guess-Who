@@ -52,7 +52,7 @@ async function generateCharacterArray(): Promise<CharacterEntry[]> {
 		5
 	);
 
-	// Kombiniere die beiden Arrays und sortiere nach dem Charakternamen
+	// combine arrays and sort by character name
 	const combinedCharacters = [
 		...hsrfourStarCharacters,
 		...hsrfiveStarCharacters,
@@ -60,7 +60,7 @@ async function generateCharacterArray(): Promise<CharacterEntry[]> {
 		...genshinfiveStarCharacters
 	];
 
-	// Sortiere das Array alphabetisch anhand der Charakternamen
+	// Sort array alphabetically by character name
 	combinedCharacters.sort((a, b) => {
 		const nameA = formatCharacterName(a.path);
 		const nameB = formatCharacterName(b.path);
@@ -77,10 +77,10 @@ function formatCharacterName(path: string): string {
 		throw new Error('Invalid path');
 	}
 
-	// Entferne die Dateiendung (.webp)
+	// remove .webp file suffix
 	const baseName = fileName.replace('.webp', '');
 
-	// Ersetze Unterstriche mit Leerzeichen und formatiere den Namen
+	// replace underscore with whitespace and format word
 	return baseName
 		.split('_')
 		.map((word) => word.charAt(0).toUpperCase() + word.slice(1).toLowerCase())

@@ -52,9 +52,7 @@
 	oncontextmenu={disableRightClick}
 	data-cy="char-tile"
 >
-	<div
-		class="w-full bg-primary-50-950 rounded-full overflow-hidden border border-primary-100-900"
-	>
+	<div class="w-full bg-primary-50-950 rounded-full overflow-hidden border border-primary-100-900">
 		<img
 			src={charIconPath}
 			alt={charName}
@@ -64,7 +62,7 @@
 	</div>
 
 	<p
-		class="text-center sm:text-sm text-[clamp(0.3rem,3vw,0.52rem)] wrap-break-word sm:font-sans font-semibold leading-tight text-secondary-50-950"
+		class="text-center sm:text-sm text-[clamp(0.3rem,3vw,0.52rem)] wrap-break-word sm:font-sans font-semibold leading-tight text-on-primary-token"
 		data-cy="char-tile-name"
 	>
 		{charName}
